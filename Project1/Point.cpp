@@ -17,13 +17,14 @@ Point::Point(int x, int y)
 
 Point::Point(const Point& other)
 {
-	delete _coord;
-	_coord = other._coord;
+	//no need for delete on a constructor only alaction 
+	_coord = new int[2]; //have to allcoate 
+	memcpy(_coord, other._coord, sizeof(other._coord));
 }
 
 Point::~Point()
 {
-	delete _coord;
+	delete[] _coord; //Should have been delete[] because it's an array
 }
 
 Point& Point::operator=(const Point& other)
